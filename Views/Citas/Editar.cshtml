@@ -1,0 +1,30 @@
+﻿@model SistemaDecitas.Models.Citas
+
+@{
+    ViewData["Title"] = "Editar Cita";
+    var esSoloLecturaUser = User.IsInRole("User") ? "readonly" : "";
+    var esSoloLecturaUsuario = User.IsInRole("Usuario") ? "readonly" : "";
+}
+
+<h1>Editar Cita</h1>
+
+<form asp-action="Editar" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Cliente</label>
+        <input asp-for="Dueño" class="form-control" readonly="@esSoloLecturaUser" />
+    </div>
+    <div class="mb-3">
+        <label>Mascota</label>
+        <input asp-for="Mascota" class="form-control" readonly="@esSoloLecturaUser" />
+    </div>
+    <div class="mb-3">
+        <label>Fecha</label>
+        <input asp-for="FechaHora" type="date" class="form-control" readonly="@esSoloLecturaUsuario" />
+    </div>
+ 
+    @if (User.IsInRole("Admin"))
+    {
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    }
+</form>

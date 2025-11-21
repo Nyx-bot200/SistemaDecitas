@@ -1,0 +1,23 @@
+﻿@model SistemaDecitas.Models.Medicacion
+
+@{
+    ViewData["Title"] = "Crear Medicación";
+}
+
+<h1>Crear Medicación</h1>
+
+<form asp-action="Crear" method="post">
+    <div class="mb-3">
+        <label>Mascota</label>
+        <input asp-for="Mascota" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Medicamento</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Dosis</label>
+        <input asp-for="Dosis" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+</form>

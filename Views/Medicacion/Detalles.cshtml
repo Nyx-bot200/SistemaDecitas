@@ -1,0 +1,15 @@
+﻿@model SistemaDecitas.Models.Medicacion
+
+@{
+    ViewData["Title"] = "Detalles de Medicación";
+}
+
+<h1>Detalles de la Medicación</h1>
+
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Mascota:</strong> @Model.Mascota</p>
+<p><strong>Medicamento:</strong> @Model.Nombre</p>
+<p><strong>Dosis:</strong> @Model.Dosis</p>
+<p><strong>Frecuencia:</strong> @Model.Dosis</p>
+
+<a href="@Url.Action("Index")" class="btn btn-secondary">Volver</a>

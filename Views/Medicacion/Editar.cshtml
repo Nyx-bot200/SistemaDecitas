@@ -1,0 +1,28 @@
+﻿@model SistemaDecitas.Models.Medicacion
+
+@{
+    ViewData["Title"] = "Editar Medicación";
+    var esSoloLectura = User.IsInRole("User") ? "readonly" : "";
+}
+
+<h1>Editar Medicación</h1>
+
+<form asp-action="Editar" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Mascota</label>
+        <input asp-for="Mascota" class="form-control" readonly="@esSoloLectura" />
+    </div>
+    <div class="mb-3">
+        <label>Medicamento</label>
+        <input asp-for="Nombre" class="form-control" readonly="@esSoloLectura" />
+    </div>
+    <div class="mb-3">
+        <label>Dosis</label>
+        <input asp-for="Dosis" class="form-control" readonly="@esSoloLectura" />
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+    }
+</form>

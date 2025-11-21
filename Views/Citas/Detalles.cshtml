@@ -1,0 +1,13 @@
+﻿@model SistemaDecitas.Models.Citas
+
+@{
+    ViewData["Title"] = "Detalles de Cita";
+}
+
+<h1>Detalles de la Cita</h1>
+
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Cliente:</strong> @Model.Dueño</p>
+<p><strong>Mascota:</strong> @Model.Mascota</p>
+<p><strong>Fecha:</strong> @Model.FechaHora.ToShortDateString()</p>
+<a href="@Url.Action("Index")" class="btn btn-secondary">Volver</a>

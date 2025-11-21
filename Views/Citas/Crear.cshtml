@@ -1,0 +1,24 @@
+﻿@model SistemaDecitas.Models.Citas
+
+@{
+    ViewData["Title"] = "Crear Cita";
+}
+
+<h1>Crear Cita</h1>
+
+<form asp-action="Crear" method="post">
+    <div class="mb-3">
+        <label>Cliente</label>
+        <input asp-for="Dueño" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Mascota</label>
+        <input asp-for="Mascota" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Fecha</label>
+        <input asp-for="FechaHora" type="date" class="form-control" />
+    </div>
+    
+    <button type="submit" class="btn btn-success">Guardar</button>
+</form>

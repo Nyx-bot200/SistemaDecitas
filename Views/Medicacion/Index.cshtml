@@ -1,0 +1,49 @@
+﻿@using SistemaDecitas.Models
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Medicaciones";
+    var esAdmin = HttpContextAccessor?.HttpContext?.User?.IsInRole("Admin") ?? false;
+}
+
+<h1>Medicaciones</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Mascota</th>
+            <th>Medicamento</th>
+            <th>Dosis</th>
+            <th>Frecuencia</th>
+            @if (esAdmin)
+            {
+                <th>Acciones</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var med in Model)
+        {
+            <tr>
+                <td>@med.Id</td>
+                <td>@med.MascotaNombre</td>
+                <td>@med.NombreMedicamento</td>
+                <td>@med.Dosis</td>
+                <td>@med.Frecuencia</td>
+                @if (esAdmin)
+                {
+                    <td>
+                        <a href="@Url.Action("Editar", "Medicaciones", new { id = med.Id })" class="btn btn-primary btn-sm">Editar</a>
+                        <a href="@Url.Action("Eliminar", "Medicaciones", new { id = med.Id })" class="btn btn-danger btn-sm">Eliminar</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (esAdmin)
+{
+    <a href="@Url.Action("Crear", "Medicaciones")" class="btn btn-success">Agregar Nueva Medicación</a>
+}
