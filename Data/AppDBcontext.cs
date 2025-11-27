@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿using Microsoft.EntityFrameworkCore;
 using SistemaDecitas.Models;
 
@@ -22,3 +23,24 @@ namespace SistemaDecitas.Data
         }
     }
 }
+=======
+﻿
+using Microsoft.EntityFrameworkCore;
+using SistemaDecitas.Models;
+
+
+namespace SistemaDecitas.Data
+{
+    public class AppDBcontext
+    {
+        public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+        {
+            public DbSet<User> User { get; set; }
+            public DbSet<rol> rol { get; set; }
+            public DbSet<mascotas> mascotas { get; set; }
+
+
+
+        }
+    } }
+>>>>>>> dfdb5cf8fb2cdd347578bbb7ee2a53bd3a93d57a

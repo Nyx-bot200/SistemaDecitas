@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 using Microsoft.EntityFrameworkCore;
 using SistemaDecitas.Data;
 using SistemaDecitas.Repository;
@@ -11,6 +12,11 @@ builder.Services.AddScoped<ICitasRepository, CitaRepository>();
 builder.Services.AddScoped<IMedicacionRepository, MedicacionRepository>();
 // Add services to the container.
 
+=======
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+>>>>>>> dfdb5cf8fb2cdd347578bbb7ee2a53bd3a93d57a
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
